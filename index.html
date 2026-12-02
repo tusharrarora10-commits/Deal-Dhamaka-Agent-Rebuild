@@ -236,7 +236,7 @@
 </section>
 
 <section id="refunds" class="page">
-  <div class="group-subnav" data-group="finance"><button data-page="payments">Payment queue</button><button data-page="refunds" class="active">Refunds</button></div>
+  <div class="group-subnav" data-group="finance"><button data-page="payments">Payment queue</button><button data-page="paid-history">Paid History</button><button data-page="refunds" class="active">Refunds</button></div>
   <div class="sectionhead"><div><h2>Refunds</h2><p>Review eligible shared products and mark refunds</p></div><button class="secondary" id="refreshRefunds" type="button">Refresh</button></div>
   <div class="card refund-summary-card">
     <h3>Refund summary</h3>
@@ -253,19 +253,33 @@
 
 
 <section id="payments" class="page">
-  <div class="group-subnav" data-group="finance"><button data-page="payments" class="active">Payment queue</button><button data-page="paid-history">Paid history</button><button data-page="refunds">Refunds</button></div>
+  <div class="group-subnav" data-group="finance"><button data-page="payments" class="active">Payment queue</button><button data-page="paid-history">Paid History</button><button data-page="refunds">Refunds</button></div>
   <div class="sectionhead">
     <div><h2>Payments</h2><p>Import pending payments from Excel and pay using saved contact UPI IDs. Campaign support Charges are deducted once per brand/payment row.</p></div>
   </div>
   <div class="card">
     <h3>1. Import Excel payment sheet</h3>
-    <p class="hint">Expected columns: Contact Name, Brand Name, Pending Amount. Optional: Remarks. WhatsApp number and UPI ID are taken from the matched saved contact. The app matches contact names against your saved contacts and retrieves their UPI ID.</p>
+    <p class="hint">Required columns: Contact Name, Brand Name, Pending Amount. Optional: Order Date (DD-MM-YYYY or YYYY-MM-DD) and Remarks. Duplicate rows are skipped automatically. WhatsApp number and UPI ID are taken from the matched saved contact. The app matches contact names against your saved contacts and retrieves their UPI ID.</p>
     <label class="filelabel">Choose Excel / CSV file
       <input id="paymentExcelFile" type="file" accept=".xlsx,.xls,.csv">
     </label>
     <div id="paymentImportStatus" class="hint" aria-live="polite"></div>
-    <button class="primary full" id="paymentImportBtn" type="button">Import payment rows</button>
+    <button class="primary full" id="paymentImportBtn" type="button">Import new payment rows</button>
     <button class="secondary full" id="paymentExportBtn" type="button">Export payment register (CSV)</button>
+    <div class="payment-register-restore">
+      <h4>Restore from exported payment register CSV</h4>
+      <p class="hint">Use this option for a CSV previously exported from Deals by TA. It restores both Pending and Paid status, saved campaign support charges, payment date and imported date. Duplicate rows are skipped.</p>
+      <label class="filelabel">Choose payment register CSV
+        <input id="paymentRegisterCsvFile" type="file" accept=".csv,text/csv">
+      </label>
+      <button class="secondary full" id="paymentRegisterImportBtn" type="button">Import / restore payment register CSV</button>
+      <div id="paymentRegisterImportStatus" class="hint" aria-live="polite"></div>
+    </div>
+    <div class="payment-data-tools">
+      <button class="secondary full" id="paymentTemplateBtn" type="button">Download blank payment Excel template (CSV)</button>
+      <button class="danger full" id="paymentClearBtn" type="button">Clear all payment data</button>
+      <p class="hint">Clear permanently removes payment queue rows, paid amounts, paid history and receipt records from this device. Contacts, products and other app data are not affected. Export a backup first.</p>
+    </div>
   </div>
   <div class="card">
     <h3>2. Payment summary</h3>
@@ -292,27 +306,17 @@
     <input id="paymentSearch" type="search" placeholder="Search contact or brand" aria-label="Search payment queue">
     <div class="payment-filter-row"><label>Date <input id="paymentDateFilter" type="date"></label><label>Contact <select id="paymentContactFilter"><option value="">All contacts</option></select></label></div>
     <div id="paymentQueue"></div>
-    <div id="paymentReceipts"></div>
   </div>
 </section>
 <section id="paid-history" class="page">
-  <div class="group-subnav" data-group="finance"><button data-page="payments">Payment queue</button><button data-page="paid-history" class="active">Paid history</button><button data-page="refunds">Refunds</button></div>
-  <div class="sectionhead"><div><h2>Paid history</h2><p>All confirmed payments and shareable receipts, newest first.</p></div></div>
-  <div class="card">
-    <div class="payment-filter-row">
-      <label>Receipt design
-        <select id="paymentReceiptStyle">
-          <option value="luxury">Modern Luxury</option>
-          <option value="clean">Clean Invoice</option>
-          <option value="vibrant">Deals by TA Signature</option>
-        </select>
-      </label>
-    </div>
-    <p class="hint">Order date and payment date are shown separately when available. Sharing sends the receipt image without a prefilled chat message.</p>
-    <div id="paidHistoryList"></div>
+  <div class="group-subnav" data-group="finance"><button data-page="payments">Payment queue</button><button data-page="paid-history" class="active">Paid History</button><button data-page="refunds">Refunds</button></div>
+  <div class="sectionhead">
+    <div><h2>Paid History</h2><p>All completed payments, grouped by contact. Open a name to view and share its receipts.</p></div>
+  </div>
+  <div class="card paid-history-card">
+    <div id="paidHistoryList" class="paid-history-list" aria-live="polite"></div>
   </div>
 </section>
-
 <section id="settings" class="page">
   <div class="sectionhead">
     <div><h2>Data &amp; Settings</h2><p>Backup your local data</p></div>

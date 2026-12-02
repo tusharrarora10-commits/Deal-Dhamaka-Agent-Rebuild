@@ -211,8 +211,7 @@ function showPage(name) {
   if (name === "manual") renderTracking();
   if (name === "history") renderHistory();
   if (name === "tracking") renderTracking();
-  if (name === "payments" && typeof window.renderPayments === "function") window.renderPayments();
-  if (name === "paid-history" && typeof window.renderPaidHistory === "function") window.renderPaidHistory();
+  if ((name === "payments" || name === "paid-history") && typeof window.renderPayments === "function") window.renderPayments();
   if (name === "refunds" && typeof window.renderRefunds === "function") window.renderRefunds();
   if (name === "recipients" && typeof window.renderRecipientsTab === "function") window.renderRecipientsTab();
 
